@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Programming Pathshala</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; color: #222; background: #fff; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 32px; background: #fff;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 15px; font-weight: 700; color: #1a1a2e;
+    }
+    .nav-logo .dot { color: #f97316; font-size: 20px; }
+    nav ul { list-style: none; display: flex; gap: 22px; }
+    nav ul a { text-decoration: none; color: #333; font-size: 13px; }
+    nav ul a:hover { color: #f97316; }
+    .nav-right { display: flex; gap: 12px; align-items: center; }
+    .nav-right a.login { font-size: 13px; color: #333; text-decoration: none; }
+    .nav-right .btn-orange {
+      background: #f97316; color: #fff; padding: 8px 18px;
+      border-radius: 6px; font-size: 13px; font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: #1b2252;
+      color: #fff; padding: 50px 60px 60px;
+      display: flex; gap: 50px; align-items: flex-start;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .hero-left { max-width: 500px; }
+    .hero-left h1 { font-size: 34px; font-weight: 700; line-height: 1.35; }
+    .hero-left h1 .orange { color: #f97316; }
+    .hero-left p { color: #a8b2d0; font-size: 14px; margin: 14px 0 24px; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-fill {
+      background: #f97316; color: #fff; padding: 11px 22px;
+      border-radius: 7px; font-size: 14px; font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-border {
+      background: transparent; color: #fff; padding: 11px 22px;
+      border-radius: 7px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 2px solid rgba(255,255,255,0.5);
+    }
+    .hero-rating { display: flex; align-items: center; gap: 8px; margin-top: 20px; }
+    .hero-rating .stars { color: #fbbf24; font-size: 15px; }
+    .hero-rating span { font-size: 13px; color: #a8b2d0; }
+
+    /* hero stats */
+    .hero-stats { display: flex; gap: 36px; margin-top: 28px; flex-wrap: wrap; }
+    .hstat .num { font-size: 22px; font-weight: 700; color: #fff; }
+    .hstat .label { font-size: 11px; color: #a8b2d0; }
+
+    /* Hero Form */
+    .hero-form {
+      background: #fff; color: #222; border-radius: 14px;
+      padding: 26px; width: 320px; flex-shrink: 0;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+    .hero-form h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; color: #1b2252; }
+    .hero-form input {
+      width: 100%; padding: 10px 12px; margin-bottom: 12px;
+      border: 1px solid #dde; border-radius: 7px; font-size: 13px;
+      font-family: inherit; color: #333; outline: none;
+    }
+    .hero-form input:focus { border-color: #f97316; }
+    .hero-form .note { font-size: 11px; color: #999; margin-bottom: 14px; line-height: 1.6; }
+    .hero-form button {
+      width: 100%; background: #f97316; color: #fff; border: none;
+      padding: 12px; border-radius: 7px; font-size: 14px;
+      font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .hero-form button:hover { background: #e06010; }
+    .hero-form .divider { text-align: center; font-size: 12px; color: #aaa; margin: 12px 0; }
+    .btn-create {
+      display: block; text-align: center; border: 1px solid #ddd;
+      padding: 10px; border-radius: 7px; font-size: 13px; color: #555;
+      text-decoration: none; font-weight: 500;
+    }
+    .btn-create:hover { background: #f5f5f5; }
+
+    /* ===== SINCE / STATS ROW ===== */
+    .stats-row {
+      background: #f7f8fc; padding: 22px 40px;
+      display: flex; justify-content: center; align-items: center;
+      gap: 60px; flex-wrap: wrap; border-bottom: 1px solid #eee;
+    }
+    .sitem { text-align: center; }
+    .sitem .big { font-size: 20px; font-weight: 700; color: #1b2252; }
+    .sitem .sub { font-size: 12px; color: #888; }
+
+    /* ===== PLACED AT ===== */
+    .placed-bar {
+      background: #fff; text-align: center; padding: 18px 40px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .placed-bar p { font-size: 13px; color: #999; margin-bottom: 12px; }
+    .logo-strip { display: flex; justify-content: center; align-items: center; gap: 32px; flex-wrap: wrap; }
+    .logo-strip .lname { font-weight: 700; font-size: 15px; }
+
+    /* ===== SECTION HEAD ===== */
+    .sec-head { text-align: center; padding: 40px 20px 12px; }
+    .sec-head h2 { font-size: 26px; font-weight: 700; color: #1b2252; }
+    .sec-head p { font-size: 13px; color: #777; margin-top: 6px; }
+
+    /* Offline / Online tabs */
+    .path-tabs {
+      display: flex; justify-content: center; gap: 0;
+      margin: 18px auto 0; max-width: 360px;
+      border: 2px solid #1b2252; border-radius: 8px; overflow: hidden;
+    }
+    .path-tabs span {
+      flex: 1; text-align: center; padding: 10px 20px;
+      font-size: 14px; font-weight: 600; cursor: pointer; color: #1b2252;
+      background: #fff;
+    }
+    .path-tabs span.active { background: #1b2252; color: #fff; }
+
+    /* ===== DARK PROGRAM CARDS ===== */
+    .cards-wrap { display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; padding: 26px 40px 40px; }
+
+    .dark-card {
+      background: #1b2252; color: #fff; border-radius: 14px;
+      width: 310px; overflow: hidden;
+      box-shadow: 0 6px 24px rgba(27,34,82,0.2);
+      transition: transform 0.2s;
+    }
+    .dark-card:hover { transform: translateY(-5px); }
+    .dark-card .dimg {
+      height: 150px; background: linear-gradient(135deg, #22308a, #1b2252);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+    }
+    .dark-card .dbody { padding: 18px; }
+    .dark-card .badge-red {
+      background: #f97316; color: #fff; font-size: 10px;
+      padding: 3px 9px; border-radius: 4px; display: inline-block; margin-bottom: 10px;
+    }
+    .dark-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .dark-card .dtags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .dark-card .dtag {
+      background: rgba(255,255,255,0.12); color: #c8cfe8;
+      font-size: 11px; padding: 4px 10px; border-radius: 4px;
+    }
+    .dark-card .dmeta { font-size: 12px; color: #8898cc; margin-bottom: 14px; }
+    .dark-card .btn-apply {
+      display: block; text-align: center; background: #f97316;
+      color: #fff; padding: 11px; border-radius: 7px;
+      text-decoration: none; font-size: 13px; font-weight: 600;
+    }
+    .dark-card .btn-apply:hover { background: #e06010; }
+
+    /* ===== NOT SURE BANNER ===== */
+    .not-sure {
+      background: #eef1ff; text-align: center;
+      padding: 36px 20px; margin: 0 40px 44px;
+      border-radius: 14px;
+    }
+    .not-sure h2 { font-size: 20px; font-weight: 700; color: #1b2252; margin-bottom: 16px; }
+    .not-sure a {
+      background: #f97316; color: #fff; padding: 12px 30px;
+      border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 14px;
+    }
+    .not-sure a:hover { background: #e06010; }
+
+    /* ===== WHITE CERT CARDS ===== */
+    .wcard {
+      background: #fff; border-radius: 14px; width: 250px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+      border: 1px solid #eee; overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .wcard:hover { transform: translateY(-4px); }
+    .wcard .wimg {
+      height: 120px; display: flex; align-items: center;
+      justify-content: center; font-size: 38px;
+    }
+    .wcard .wbody { padding: 14px; }
+    .wcard .wbody h3 { font-size: 14px; font-weight: 700; color: #1b2252; margin-bottom: 6px; }
+    .wcard .wmeta { font-size: 12px; color: #888; margin-bottom: 10px; }
+    .wcard .wmeta .star { color: #fbbf24; }
+    .wcard .btn-know {
+      display: block; text-align: center; background: #1b2252;
+      color: #fff; padding: 9px; border-radius: 7px;
+      text-decoration: none; font-size: 13px; font-weight: 600;
+    }
+    .wcard .btn-know:hover { background: #f97316; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #111627; color: #9aa0b8;
+      padding: 44px 60px 24px;
+      display: flex; flex-wrap: wrap; gap: 36px; justify-content: space-between;
+    }
+    footer h4 { color: #fff; margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 8px; font-size: 13px; }
+    footer ul li a { color: #9aa0b8; text-decoration: none; }
+    footer ul li a:hover { color: #f97316; }
+    .footer-socials { display: flex; gap: 10px; margin-top: 14px; }
+    .footer-socials a {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #1e2547; display: flex; align-items: center;
+      justify-content: center; color: #fff; font-size: 13px;
+      text-decoration: none; font-weight: 700;
+    }
+    .footer-socials a:hover { background: #f97316; }
+    .footer-bottom {
+      width: 100%; text-align: center;
+      font-size: 12px; color: #555;
+      border-top: 1px solid #222; padding-top: 20px; margin-top: 10px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 780px) {
+      nav ul, .nav-right { display: none; }
+      .hero { padding: 30px 20px; flex-direction: column; align-items: center; }
+      .hero-form { width: 100%; }
+      .stats-row { gap: 20px; padding: 18px 20px; }
+      .not-sure { margin: 0 16px 30px; }
+      .cards-wrap { padding: 20px 16px 30px; }
+      footer { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <span class="dot">⬡</span>
+    Programming Pathshala
+  </div>
+  <ul>
+    <li><a href="#">Fellowship Program</a></li>
+    <li><a href="#">Renaissance</a></li>
+    <li><a href="#">Certification Courses</a></li>
+    <li><a href="#">Resources</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#" class="login">Log in</a>
+    <a href="#" class="btn-orange">Start Free Trial 🚀</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <h1>Become a <span class="orange">Tech Pro!</span><br/>Transform Your Skills with<br/>Our Expert-Led Courses</h1>
+    <p>Upskill with our expert-led courses, improve your tech skills with smart answers and support, and accelerate your tech journey with expert guidance.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-fill">Start 7-Days Free Trial 🚀</a>
+      <a href="#" class="btn-border">View Courses ▶️</a>
+    </div>
+    <div class="hero-rating">
+      <span class="stars">★★★★★</span>
+      <span>4.9/5 | Rated by 20,000+ Students</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="num">Since 2016</div><div class="label">Years of Excellence</div></div>
+      <div class="hstat"><div class="num">16 LPA+</div><div class="label">Avg CTC</div></div>
+      <div class="hstat"><div class="num">300%</div><div class="label">Avg Growth</div></div>
+      <div class="hstat"><div class="num">20,000+</div><div class="label">Students Placed</div></div>
+    </div>
+  </div>
+
+  <div class="hero-form">
+    <h3>Book A Free Consultation</h3>
+    <input type="text"   placeholder="Enter your full name" />
+    <input type="email"  placeholder="Enter your email address" />
+    <input type="tel"    placeholder="Phone number" />
+    <p class="note">We'll make a valid consultation on email and phone for your job/career requirements.</p>
+    <button>Book A Free Consultation</button>
+    <div class="divider">or</div>
+    <a href="#" class="btn-create">View Courses ▶️</a>
+  </div>
+</section>
+
+<!-- PLACED AT -->
+<div class="placed-bar">
+  <p>Our Students are placed at:</p>
+  <div class="logo-strip">
+    <span class="lname" style="color:#4285F4;">Google</span>
+    <span class="lname" style="color:#E50914;">Netflix</span>
+    <span class="lname" style="color:#0078d4;">Microsoft</span>
+    <span class="lname" style="color:#FF9900;">Amazon</span>
+    <span class="lname" style="color:#1877F2;">Meta</span>
+    <span class="lname" style="color:#5f259f;">Wipro</span>
+  </div>
+</div>
+
+<!-- CHOOSE PATH -->
+<div class="sec-head">
+  <h2>Choose Your Path To Success</h2>
+  <p>Select the learning track that best matches your goals and schedule</p>
+</div>
+<div style="display:flex;justify-content:center;gap:50px;padding:10px 20px 0;">
+  <span style="border-bottom:3px solid #f97316;padding-bottom:8px;font-size:14px;font-weight:600;color:#f97316;cursor:pointer;">Offline Program</span>
+  <span style="padding-bottom:8px;font-size:14px;font-weight:600;color:#555;cursor:pointer;">Online Program</span>
+</div>
+<hr style="border:none;border-top:1px solid #eee;"/>
+
+<!-- DARK PROGRAM CARDS -->
+<div class="cards-wrap">
+
+  <div class="dark-card">
+    <div class="dimg">🎓</div>
+    <div class="dbody">
+      <span class="badge-red">India's #1 Govt Job-Focused Program</span>
+      <h3>Tech Fellowship Program</h3>
+      <div class="dtags">
+        <span class="dtag">Live Classes</span>
+        <span class="dtag">Industry Projects</span>
+        <span class="dtag">Placement Support</span>
+        <span class="dtag">1:1 Mentorship</span>
+        <span class="dtag">Career Bootcamp</span>
+      </div>
+      <div class="dmeta">📅 274 hrs &nbsp;⭐ 4.9 &nbsp; 👥 Student Friendly</div>
+      <a href="#" class="btn-apply">Apply Now →</a>
+    </div>
+  </div>
+
+  <div class="dark-card">
+    <div class="dimg" style="background:linear-gradient(135deg,#1b2a6b,#2940c0);">🚀</div>
+    <div class="dbody">
+      <span class="badge-red">Top Tech Companies</span>
+      <h3>Renaissance for Top Tech Companies</h3>
+      <div class="dtags">
+        <span class="dtag">Machine Learning</span>
+        <span class="dtag">Career Support</span>
+        <span class="dtag">Personalised Path</span>
+        <span class="dtag">1:1 Mentorship</span>
+        <span class="dtag">Live Sessions</span>
+        <span class="dtag">50+ Programs</span>
+      </div>
+      <div class="dmeta">📅 250 hrs &nbsp;⭐ 4.8 &nbsp; 👥 Student Friendly</div>
+      <a href="#" class="btn-apply">Apply Now →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- NOT SURE BANNER -->
+<div class="not-sure">
+  <h2>Not Sure Which Course To Choose?</h2>
+  <a href="#">Book A Free Consultation Now</a>
+</div>
+
+<!-- CERTIFICATION COURSES -->
+<div class="sec-head">
+  <h2>Certification Courses</h2>
+  <p>Industry-Recognised Certifications to Boost and Validate Your Career</p>
+</div>
+
+<div class="cards-wrap">
+
+  <div class="wcard">
+    <div class="wimg" style="background:#e8f5e9;">☕</div>
+    <div class="wbody">
+      <h3>Backend Dev with Java Spring Boot</h3>
+      <div class="wmeta">📅 274 hrs &nbsp;<span class="star">★</span> 4.8 &nbsp; Student Friendly</div>
+      <a href="#" class="btn-know">Know more →</a>
+    </div>
+  </div>
+
+  <div class="wcard">
+    <div class="wimg" style="background:#fce4ec;">⚙️</div>
+    <div class="wbody">
+      <h3>Low Level Design & Concurrency</h3>
+      <div class="wmeta">📅 226 hrs &nbsp;<span class="star">★</span> 4.8 &nbsp; Student Friendly</div>
+      <a href="#" class="btn-know">Know more →</a>
+    </div>
+  </div>
+
+  <div class="wcard">
+    <div class="wimg" style="background:#e3f2fd;">📊</div>
+    <div class="wbody">
+      <h3>Data Structures & Algorithms</h3>
+      <div class="wmeta">📅 200 hrs &nbsp;<span class="star">★</span> 4.8 &nbsp; Student Friendly</div>
+      <a href="#" class="btn-know">Know more →</a>
+    </div>
+  </div>
+
+  <div class="wcard">
+    <div class="wimg" style="background:#ede7f6;">💻</div>
+    <div class="wbody">
+      <h3>Begin Programming with C++</h3>
+      <div class="wmeta">📅 180 hrs &nbsp;<span class="star">★</span> 4.9 &nbsp; Student Friendly</div>
+      <a href="#" class="btn-know">Know more →</a>
+    </div>
+  </div>
+
+  <div class="wcard">
+    <div class="wimg" style="background:#fff8e1;">🐍</div>
+    <div class="wbody">
+      <h3>Become Python Expert</h3>
+      <div class="wmeta">📅 160 hrs &nbsp;<span class="star">★</span> 4.8 &nbsp; Student Friendly</div>
+      <a href="#" class="btn-know">Know more →</a>
+    </div>
+  </div>
+
+  <div class="wcard">
+    <div class="wimg" style="background:#e8eaf6;">🖥️</div>
+    <div class="wbody">
+      <h3>Become a Frontend Engineer</h3>
+      <div class="wmeta">📅 190 hrs &nbsp;<span class="star">★</span> 4.7 &nbsp; Student Friendly</div>
+      <a href="#" class="btn-know">Know more →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <h4>About Us</h4>
+    <ul>
+      <li><a href="#">Our Community</a></li>
+      <li><a href="#">Success Stories</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#">News & Conditions</a></li>
+      <li><a href="#">What is Pathshala</a></li>
+    </ul>
+    <div class="footer-socials">
+      <a href="#">f</a>
+      <a href="#">in</a>
+      <a href="#">t</a>
+      <a href="#">yt</a>
+    </div>
+  </div>
+
+  <div>
+    <h4>Popular Programs</h4>
+    <ul>
+      <li><a href="#">Tech Fellowship Program</a></li>
+      <li><a href="#">Renaissance for Top Tech Companies</a></li>
+      <li><a href="#">Low Level Design & Concurrency</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h4>More Courses</h4>
+    <ul>
+      <li><a href="#">Data Structures & Algorithms</a></li>
+      <li><a href="#">Backend Dev with Java Spring Boot</a></li>
+      <li><a href="#">Begin Programming in C++</a></li>
+      <li><a href="#">Frontend Engineering</a></li>
+      <li><a href="#">Become Python Expert</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h4>Contact Us</h4>
+    <ul>
+      <li><a href="#">📞 +91 9876543210</a></li>
+      <li><a href="#">✉️ hello@pathshala.com</a></li>
+      <li><a href="#">📍 Southern Classroom Trust, Noida</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-bottom">
+    ©️ 2024 Programming Pathshala. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>

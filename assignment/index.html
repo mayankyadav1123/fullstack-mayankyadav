@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Programming Pathshala</title>
+   <link href="./style.css" rel="stylesheet">
+</head>
+<body  backgroundcolor="#13171F"> 
+<nav>
+    <div class="nav-container">
+        <div class="logo">
+            <img  src=" data:image/png;base64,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" alt="Logo" class="logo-icon">
+            <span class="brand-name">ProgrammingPathshala</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#" class="dropdown">Explore Courses <span class="arrow"></span></a></li>
+            <li><a href="#">Success Stories</a></li>
+            <li><a href="#">Hire From Us</a></li>
+            <li><a href="#">Campus Program</a></li>
+            <li><a href="#">Blogs</a></li>
+            <li><a href="#">Events</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="#" class="btn-login">Log In</a>
+            <a href="#" class="btn-trial">Start Free Trial</a>
+        </div>
+    </div>
+</nav>
+<main class="community-section">
+    <div class="bg-icon github"></div>
+    <div class="bg-icon python"></div>
+    <div class="bg-icon angular"></div>
+
+    <div class="header-content">
+        <h1>Join the Community. Code Everyday.</h1>
+        <p>Consistency is what makes you perfect.Solve Problems everyday with us by joining the Community.</p>
+    </div>
+
+    <div class="main-grid">
+        <div class="photo-col">
+            <div class="img-placeholder img-small">
+            </div>
+            <div class="img-placeholder img-large">
+                
+            </div>
+        </div>
+        <div class="photo-col shift-down">
+            <div class="img-placeholder img-tall"></div>
+            <div class="img-placeholder img-small"></div>
+        </div>
+
+        <div class="form-card">
+            <h2 style="color:white; font-weight: 600; font-family: poppins;">Join Now</h2>
+            <div class="form">
+                <input  style="color:white;" type="text" placeholder="Full Name" required>
+                <input style="color:white;" type="email" placeholder="Email" required>
+                <div class="tel-input">
+                    <div class="flag">🇮🇳+91</div>
+                    <input style="color:white;" type="tel" placeholder="WhatsApp Number" required>
+                </div>
+                <input type="text" placeholder="Referral Code (if any)">
+                <button type="submit" class="btn-submit">Join Community for Free</button>
+            </div>
+            <p class="form-footer">We will send you the link via Email and WhatsApp. <br> We have a No Spam Policy.</p>
+        </div>
+
+        <div class="photo-col">
+            <div class="img-placeholder img-small"></div>
+            <div class="img-placeholder img-tall"></div>
+        </div>
+        <div class="photo-col shift-down">
+            <div class="img-placeholder img-large"></div>
+            <div class="img-placeholder img-small"></div>
+        </div>
+    </div>
+</main>
+<section class="about-section">
+        <div class="about-container">
+            <div class="about-logo-large">
+                <img src="./LOGO.svg" alt="Large Icon">
+            </div>
+            <div class="about-text">
+                <h2>About Programming Pathshala</h2>
+                
+                <p>
+                    Programming Pathshala is an organisation focused on making 
+                    <span class="highlight">high quality Tech Education accessible</span>, 
+                    and helping anyone who wants to make it big in tech - get where they want to be. 
+                    With a <span class="highlight">4.9/5</span> Google rating, our 
+                    <span class="highlight">IIT trained mentors</span> have 
+                    <span class="highlight">taught 20,000+ students</span>, and enabled them to 
+                    be high in demand tech professionals.
+                </p>
+            </div>
+        </div>
+    </section>
+    <section class="youtube-section">
+        <h2>Watch Free Videos on our YouTube Channel </h2>
+        <div class="carousel-container">
+            <button class="nav-arrow left">❮</button>
+            <div class="video-grid">
+                <div class="video-card"><img src="thumb1.jpg" alt="Zeal Vagadia Story"></div>
+                <div class="video-card"><img src="thumb2.jpg" alt="Abhishika Agarwal Story"></div>
+            </div>
+            <button class="nav-arrow right">❯</button>
+        </div>
+        <button class="btn-subscribe">Subscribe to our Youtube Channel</button>
+    </section>
+
+    <section class="courses-section">
+        <h2>Explore our Courses</h2>
+        
+        <div class="courses-carousel">
+            <button class="nav-arrow left">❮</button>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="card-header c-plus-plus">
+                        <span class="badge">Student Friendly</span>
+                        <div class="course-icon">C++</div>
+                        <h3>Begin with Programming in C++</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>A practical and hands-on course for those who are eager to master C++. Beginner-friendly.</p>
+                        <a href="#" class="know-more">Know more →</a>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-header python">
+                        <span class="badge gold">Student Friendly</span>
+                        <div class="course-icon">🐍</div>
+                        <h3>Become a Python Expert</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Become a Python pro and unlock the door to endless career opportunities in Data Science.</p>
+                        <a href="#" class="know-more">Know more →</a>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-header nodejs">
+                        <span class="badge teal">Beginner Friendly</span>
+                        <div class="course-icon">JS</div>
+                        <h3>Backend Development with Node.js</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>NodeJS event - Learn building, testing and deploying scalable Microservices using NestJS.</p>
+                        <a href="#" class="know-more">Know more →</a>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="card-header renaissance">
+                        <span class="badge dark">Best Seller</span>
+                        <div class="course-icon">💻</div>
+                        <h3>Renaissance for Top Tech Companies</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Master Data Structures & Algorithms and System Design and become 100% Coding ready.</p>
+                        <a href="#" class="know-more">Know more →</a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="nav-arrow right">❯</button>
+        </div>
+    </section>
+    <section class="cta-section">
+    <div class="cta-container">
+        <div class="cta-illustration">
+            <img src="./9027293 1.png" alt="Problem Solving Illustration">
+        </div>
+
+        <div class="cta-content">
+            <h2>Want to improve your Problem Solving?<br> 
+                <span class="text-blue">Code Everyday</span> with us.
+            </h2>
+            <button class="btn-join">Join our Community</button>
+        </div>
+    </div>
+</section>
+<footer class="site-footer">
+    <div class="footer-container">
+        
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>COMPANY</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                    <li><a href="#">Blogs</a></li>
+                    <li><a href="#">Events</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>COURSES</h4>
+                <ul>
+                    <li><a href="#">Renaissance for Top Tech Companies</a></li>
+                    <li><a href="#">Low Level Design and Concurrency</a></li>
+                    <li><a href="#">Crash Course in Data Structures & Algorithms</a></li>
+                    <li><a href="#">Backend Development with Java Spring Boot</a></li>
+                    <li><a href="#">Begin with Programming in C++</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4 class="spacer">&nbsp;</h4> 
+                <ul>
+                    <li><a href="#">Become a Python Expert</a></li>
+                    <li><a href="#">System Design for professionals</a></li>
+                    <li><a href="#">Be a Data Engineer</a></li>
+                    <li><a href="#">Full Stack Development in MERN</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>SERVICES</h4>
+                <ul>
+                    <li><a href="#">Get Scholarship</a></li>
+                    <li><a href="#">Teach with us</a></li>
+                    <li><a href="#">Join Our Community</a></li>
+                </ul>
+
+                <h4 class="privacy-header">PRIVACY POLICY</h4>
+                <ul>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+
+                <div class="social-links">
+                    <a href="#" class="social-icon facebook" aria-label="Facebook">f</a>
+                    <a href="#" class="social-icon youtube" aria-label="YouTube">▶</a>
+                    <a href="#" class="social-icon linkedin" aria-label="LinkedIn">in</a>
+                    <a href="#" class="social-icon telegram" aria-label="Telegram">✈</a>
+                    <a href="#" class="social-icon instagram" aria-label="Instagram">📷</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright-row">
+            <p>All Right Reserved with @Programming Pathshala</p>
+        </div>
+
+    </div>
+</footer>
+
+
+</body>
+</html>
+
+  
